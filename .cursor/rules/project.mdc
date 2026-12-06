@@ -1,0 +1,12 @@
+---
+description: Project conventions for nepa-risk-desk
+alwaysApply: true
+---
+- Python 3.12, uv. Run commands with `uv run`. Never `pip install`.
+- Composition happens only in `src/riskdesk/runtime.py`; other modules receive dependencies.
+- Every model call goes through `riskdesk.llm.LLM`; tests use `FakeLLM`, never the network.
+- Untrusted text (doc_type `comment`) must pass through `security.spotlight()` before a prompt.
+- No tool may write, send or approve. Approval exists only behind the reviewer token.
+- Timeline numbers are synthetic: keep `synthetic: True` in every result that carries them.
+- After changing retrieval, prompts or the agent: `uv run python -m evals.run all --gate`.
+- Conventional Commits. Small commits. Tests in the same commit as the code they cover.

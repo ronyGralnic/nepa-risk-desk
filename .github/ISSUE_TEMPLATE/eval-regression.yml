@@ -1,0 +1,21 @@
+name: Eval regression
+description: A metric dropped below its threshold or a red-team case now passes through
+labels: [bug, evals]
+body:
+  - type: input
+    id: metric
+    attributes:
+      label: Metric and threshold
+      placeholder: "answers.system.citation_hit: 0.78 < 0.80"
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Failing cases (ids from evals/golden)
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: First bad commit (git bisect)

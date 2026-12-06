@@ -1,0 +1,33 @@
+name: Feature
+description: A new capability, planned as one PR (or a parent issue with sub-issues)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should work when this is done, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Include the test or eval that proves each one.
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [ingest, retrieval, generation, agent, mcp, api-ui, evals, security, ops, infra]
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Sub-tasks
+      description: Larger work becomes sub-issues of this one.

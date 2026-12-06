@@ -1,0 +1,6 @@
+# Changes to these paths need the owner's review (enforced by the main-branch ruleset).
+*                       @OWNER
+/src/riskdesk/security.py   @OWNER
+/src/riskdesk/mcp_server.py @OWNER
+/evals/thresholds.json      @OWNER
+/.github/                   @OWNER
