@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nepa-risk-desk": {
+      "command": "uv",
+      "args": ["run", "riskdesk", "mcp"],
+      "env": { "RISKDESK_LLM": "fake" }
+    }
+  }
+}
