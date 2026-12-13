@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEPA Risk Desk</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>NEPA Risk Desk</h1>
+  <p class="sub">Federal permitting research: cited answers, review-timeline statistics and an
+    approval-gated risk memo. Research support, not legal advice.</p>
+  <p id="info" class="meta" aria-live="polite"></p>
+</header>
+
+<main>
+  <aside class="whatsnew" aria-labelledby="wn-title">
+    <h2 id="wn-title">What's new here: WebMCP</h2>
+    <p><strong>What:</strong> this page registers its features as tools with
+      <code>document.modelContext.registerTool()</code>, so an AI agent in the browser calls
+      structured tools instead of clicking buttons.</p>
+    <p><strong>Source:</strong> W3C Web Machine Learning CG draft; testable with Playwright 1.64
+      <code>page.webmcp</code>.</p>
+    <p><strong>Used by:</strong> tools (search, statistics, scenario) and the agent (draft a
+      memo). Approval is not exposed: only a human reviewer can approve.</p>
+    <p><strong>Status:</strong> <span id="webmcp-status">checking…</span></p>
+  </aside>
+
+  <section aria-labelledby="ask-title">
+    <h2 id="ask-title">Ask about the law</h2>
+    <form id="ask-form">
+      <label for="q">Question</label>
+      <input id="q" name="q" required minlength="3" maxlength="500"
+             value="How long may an EIS take, and how many pages may it have?">
+      <button type="submit">Ask</button>
+    </form>
+    <div id="answer" class="answer" aria-live="polite"></div>
+    <ol id="citations" class="citations"></ol>
+  </section>
+
+  <section aria-labelledby="stats-title">
+    <h2 id="stats-title">Timelines and the Senate bill</h2>
+    <form id="stats-form" class="row">
+      <label for="ptype">Project type</label>
+      <select id="ptype">
+        <option>solar</option><option>onshore_wind</option><option>offshore_wind</option>
+        <option selected>transmission</option><option>gas_pipeline</option>
+        <option>mining</option><option>geothermal</option>
+      </select>
+      <label for="plevel">Review</label>
+      <select id="plevel"><option>EIS</option><option>EA</option><option>CE</option></select>
+      <button type="submit">Show</button>
+    </form>
+    <p class="warn">Synthetic data calibrated to published aggregates. Illustration only.</p>
+    <table id="stats-table"><tbody></tbody></table>
+    <ul id="assumptions" class="meta"></ul>
+  </section>
+
+  <section aria-labelledby="memo-title">
+    <h2 id="memo-title">Risk memo (agent + human approval)</h2>
+    <form id="memo-form" class="grid">
+      <label>Name <input name="name" required value="Prairie Link 345-kV line"></label>
+      <label>Type
+        <select name="project_type">
+          <option>solar</option><option>onshore_wind</option><option>offshore_wind</option>
+          <option selected>transmission</option><option>gas_pipeline</option>
+          <option>mining</option><option>geothermal</option>
+        </select></label>
+      <label>State <input name="state" required value="ND"></label>
+      <label>Federal nexus <input name="federal_nexus" required
+             value="Crosses BLM land; DOE loan guarantee"></label>
+      <button type="submit">Draft memo</button>
+    </form>
+    <div id="memo" class="memo" aria-live="polite"></div>
+    <form id="review-form" class="row" hidden>
+      <label for="token">Reviewer token</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <label for="reviewer">Name</label>
+      <input id="reviewer" required value="Reviewer">
+      <input id="note" placeholder="Note (for revise)">
+      <button type="submit" value="approve">Approve</button>
+      <button type="submit" value="revise">Revise</button>
+      <button type="submit" value="reject">Reject</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
