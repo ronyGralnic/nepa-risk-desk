@@ -1,0 +1,9 @@
+---
+description: When editing golden sets or eval code
+globs: evals/**
+alwaysApply: false
+---
+- Golden questions must not copy section headings word for word (that measures string match).
+- Never lower a threshold in evals/thresholds.json in the same PR that causes the drop,
+  unless the PR description explains why and adds a tracked case.
+- Offline numbers measure plumbing; quote live numbers for quality claims.
