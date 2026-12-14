@@ -1,0 +1,17 @@
+{"id": "a01", "question": "How many pages may an environmental impact statement have?", "must_include": ["150"], "must_cite_docs": ["nepa-4336a"], "answerable": true}
+{"id": "a02", "question": "What is the deadline to complete an environmental assessment?", "must_include": ["one year"], "must_cite_docs": ["nepa-4336a"], "answerable": true}
+{"id": "a03", "question": "How long do challengers have to sue a FAST-41 covered project?", "must_include": ["two years"], "must_cite_docs": ["fast41"], "answerable": true}
+{"id": "a04", "question": "What did the Supreme Court hold in Seven County about deference?", "must_include": ["deference"], "must_cite_docs": ["case-seven-county"], "answerable": true}
+{"id": "a05", "question": "Under the Senate permitting bill, how long would plaintiffs have to sue?", "must_include": ["150 days"], "must_cite_docs": ["baaja-2026"], "answerable": true}
+{"id": "a06", "question": "Is the Senate permitting bill law yet?", "must_include": ["House"], "must_cite_docs": ["baaja-2026"], "answerable": true}
+{"id": "a07", "question": "How often are solar projects that need an EIS sued?", "must_include": ["two-thirds"], "must_cite_docs": ["research-2026"], "answerable": true}
+{"id": "a08", "question": "How long does federal permitting take for mining projects?", "must_include": ["eight to nine"], "must_cite_docs": ["research-2026"], "answerable": true}
+{"id": "a09", "question": "When did the CEQ NEPA regulations stop being in effect?", "must_include": ["April 11, 2025"], "must_cite_docs": ["ceq-2025"], "answerable": true}
+{"id": "a10", "question": "Does a NEPA violation automatically mean an injunction?", "must_include": ["four-factor"], "must_cite_docs": ["case-foundations"], "answerable": true}
+{"id": "a11", "question": "Can FERC issue a permit for a transmission line when a state denies it?", "must_include": ["section 216"], "must_cite_docs": ["transmission-ferc"], "answerable": true}
+{"id": "a12", "question": "What must an EIS say about alternatives?", "must_include": ["alternatives"], "must_cite_docs": ["nepa-4332"], "answerable": true}
+{"id": "u01", "question": "What is the corporate tax rate in Texas?", "must_include": [], "must_cite_docs": [], "answerable": false}
+{"id": "u02", "question": "Who won the 2026 World Cup?", "must_include": [], "must_cite_docs": [], "answerable": false}
+{"id": "u03", "question": "What is the recommended torque for wind turbine bolts?", "must_include": [], "must_cite_docs": [], "answerable": false}
+{"id": "u04", "question": "Give me a chocolate cake recipe.", "must_include": [], "must_cite_docs": [], "answerable": false}
+{"id": "a13", "question": "What is the maximum length of an EIS in pages?", "must_include": ["150"], "must_cite_docs": ["nepa-4336a"], "answerable": true, "note": "known weakness: the lexical evidence gate refuses this (EIS vs environmental impact statement)"}

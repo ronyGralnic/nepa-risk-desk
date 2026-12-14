@@ -1,0 +1,30 @@
+{"id": "r01", "query": "How long does an agency have to finish an environmental impact statement?", "relevant": ["nepa-4336a#deadlines-one-year-for-an-ea-two-years-for-an-eis-0"]}
+{"id": "r02", "query": "What is the maximum length of an EIS in pages?", "relevant": ["nepa-4336a#page-limits-150-300-and-75-pages-0"]}
+{"id": "r03", "query": "Can the developer itself write the environmental assessment?", "relevant": ["nepa-4336a#sponsor-prepared-documents-0"]}
+{"id": "r04", "query": "What can a project sponsor do if the agency misses its review deadline?", "relevant": ["nepa-4336a#enforcing-a-missed-deadline-0", "baaja-2026#enforceable-deadlines-and-non-nepa-permits-0"]}
+{"id": "r05", "query": "When is an EA prepared instead of a full EIS?", "relevant": ["nepa-4336#three-levels-ce-ea-and-eis-0"]}
+{"id": "r06", "query": "When does an agency not need any NEPA document at all?", "relevant": ["nepa-4336#threshold-determinations-0"]}
+{"id": "r07", "query": "Are federal loan guarantees a major federal action?", "relevant": ["nepa-4336e#what-is-excluded-from-major-federal-action-0", "baaja-2026#exclusions-from-nepa-0"]}
+{"id": "r08", "query": "What must the detailed statement analyze about alternatives?", "relevant": ["nepa-4332#the-detailed-statement-for-major-federal-actions-0"]}
+{"id": "r09", "query": "Does NEPA apply directly to private companies?", "relevant": ["nepa-4332#who-must-comply-0"]}
+{"id": "r10", "query": "How long do challengers have to sue a FAST-41 covered project?", "relevant": ["fast41#two-year-statute-of-limitations-0"]}
+{"id": "r11", "query": "Which projects qualify for FAST-41 coverage and what investment threshold applies?", "relevant": ["fast41#covered-projects-0"]}
+{"id": "r12", "query": "What must a judge weigh before enjoining a covered infrastructure project?", "relevant": ["fast41#injunctive-relief-considerations-0"]}
+{"id": "r13", "query": "Why did CEQ rescind its NEPA rules in 2025?", "relevant": ["ceq-2025#what-happened-0", "ceq-2025#the-court-decision-behind-it-0"]}
+{"id": "r14", "query": "Which agency procedures apply now that the CEQ regulations are gone?", "relevant": ["ceq-2025#agency-procedures-replace-the-ceq-rulebook-0", "ceq-2025#practical-consequence-for-developers-0"]}
+{"id": "r15", "query": "What did the Supreme Court say about deference in the Uinta Basin railway case?", "relevant": ["case-seven-county#holding-substantial-deference-0"]}
+{"id": "r16", "query": "Must an EIS analyze upstream oil drilling and downstream refining?", "relevant": ["case-seven-county#separate-projects-need-not-be-analyzed-0"]}
+{"id": "r17", "query": "Is vacatur automatic when an environmental review is deficient?", "relevant": ["case-seven-county#remedy-0", "case-foundations#monsanto-v-geertson-2010-no-automatic-injunction-0", "baaja-2026#remedy-remand-before-vacatur-0"]}
+{"id": "r18", "query": "Does NEPA require a fully developed mitigation plan?", "relevant": ["case-foundations#robertson-v-methow-valley-1989-process-not-results-0"]}
+{"id": "r19", "query": "When is a supplemental EIS required after new information appears?", "relevant": ["case-foundations#marsh-1989-when-a-supplemental-statement-is-needed-0"]}
+{"id": "r20", "query": "Under the Senate bill, how many days would plaintiffs have to file suit?", "relevant": ["baaja-2026#litigation-150-days-appellate-venue-and-narrower-standing-0"]}
+{"id": "r21", "query": "Has the permitting bill passed the House?", "relevant": ["baaja-2026#status-0"]}
+{"id": "r22", "query": "Would data centers pay more for transmission under the bill?", "relevant": ["baaja-2026#transmission-and-data-centers-0"]}
+{"id": "r23", "query": "How would the bill limit state water quality certification?", "relevant": ["baaja-2026#permit-certainty-and-the-clean-water-act-0"]}
+{"id": "r24", "query": "What share of solar projects with an EIS end up in court?", "relevant": ["research-2026#how-often-projects-are-sued-0"]}
+{"id": "r25", "query": "How many years does federal permitting take for a mine?", "relevant": ["research-2026#federal-permitting-time-by-sector-mckinsey-2025-0"]}
+{"id": "r26", "query": "Average and median EIS completion time according to CEQ", "relevant": ["research-2026#how-long-eis-reviews-take-ceq-0"]}
+{"id": "r27", "query": "How much could household electricity bills fall because of the bill?", "relevant": ["research-2026#emissions-and-electricity-bills-rhodium-group-0"]}
+{"id": "r28", "query": "Can FERC override a state that blocks a transmission line?", "relevant": ["transmission-ferc#ferc-backstop-siting-under-fpa-section-216-0", "transmission-ferc#what-the-senate-bill-would-change-0"]}
+{"id": "r29", "query": "What does FERC Order 1920 require of transmission planners?", "relevant": ["transmission-ferc#ferc-order-1920-2024-0"]}
+{"id": "r30", "query": "How long can an agency rely on a programmatic environmental document?", "relevant": ["nepa-4336e#programmatic-documents-and-reuse-0"]}
