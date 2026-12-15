@@ -28,7 +28,7 @@ jobs:
       - run: uv sync --locked --extra local
       - run: uv run python -m evals.run all --live
       - run: cat evals/results/live.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: live-eval-results
           path: evals/results/
