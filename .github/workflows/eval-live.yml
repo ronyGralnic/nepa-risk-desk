@@ -1,0 +1,34 @@
+name: eval-live
+
+# Real models cost money, so this never runs on pull requests: weekly, or by hand.
+on:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    environment: live-evals  # requires approval and holds the API key secret
+    env:
+      RISKDESK_LLM: anthropic
+      RISKDESK_EMBEDDER: fastembed
+      RISKDESK_RERANKER: cross-encoder
+      RISKDESK_CITATIONS: courtlistener
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      COURTLISTENER_TOKEN: ${{ secrets.COURTLISTENER_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra local
+      - run: uv run python -m evals.run all --live
+      - run: cat evals/results/live.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-eval-results
+          path: evals/results/
