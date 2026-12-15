@@ -1,5 +1,5 @@
 # ---- build stage: resolve dependencies with uv from the lock file -------------------------
-FROM python:3.12-slim-bookworm AS build
+FROM python:3.15-slim-bookworm AS build
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
@@ -10,7 +10,7 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev
 
 # ---- runtime stage: no uv, no compilers, non-root user -----------------------------------
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 RUN useradd --create-home --uid 1000 app
 WORKDIR /app
 # WORKDIR creates /app as root; the app writes checkpoints to /app/var, so that folder must
