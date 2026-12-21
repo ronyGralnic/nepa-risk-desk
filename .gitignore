@@ -1,10 +1,17 @@
-# Python-generated files
+.venv/
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
+*.pyc
+.env
+var/
+*.sqlite
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+evals/results/*.json
+evals/results/*.jsonl
+logs/
+data/corpus/fetched/
+study/
