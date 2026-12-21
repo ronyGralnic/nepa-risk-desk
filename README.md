@@ -1,6 +1,6 @@
 # NEPA Risk Desk
 
-**Live demo:** https://huggingface.co/spaces/ronyGralnic/nepa-risk-desk · **Release:** see GitHub Releases
+**Live demo:** https://nepa-risk-desk.onrender.com · **Release:** see GitHub Releases
 · **Image:** `ghcr.io/ronyGralnic/nepa-risk-desk`
 
 [![ci](https://github.com/ronyGralnic/nepa-risk-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/ronyGralnic/nepa-risk-desk/actions/workflows/ci.yml)
