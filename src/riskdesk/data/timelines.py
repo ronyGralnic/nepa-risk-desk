@@ -1,6 +1,6 @@
 """Review-timeline analytics in DuckDB.
 
-DuckDB runs SQL in-process over a CSV, so the analytics layer needs no server,  (read-only). The table is
+DuckDB runs SQL in-process over a CSV, so the analytics layer needs no server. The table is
 SYNTHETIC (see scripts/make_synthetic_reviews.py); every result carries `synthetic: True`
 so no answer can present these numbers as observed data.
 """
@@ -42,7 +42,8 @@ class ReviewStats:
         # One DuckDB connection must not be used by two threads at once (FastAPI runs sync
         # endpoints in a thread pool). cursor() opens a cheap per-call connection to the same
         # in-memory database. See docs/postmortems/0002-duckdb-connection-busy.md.
-        return self.con.execute(sql, params or []).fetchone()
+        with self.con.cursor() as cur:
+            return cur.execute(sql, params or []).fetchone()
 
     def _all(self, sql: str) -> list[tuple[Any, ...]]:
         with self.con.cursor() as cur:
