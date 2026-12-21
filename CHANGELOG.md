@@ -3,6 +3,20 @@
 All notable changes are documented here. From the first release on, release-please writes
 this file from Conventional Commits.
 
+## [0.1.2](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.1...v0.1.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ci:** correct release job indentation; ignore .env, var and logs ([#26](https://github.com/ronyGralnic/nepa-risk-desk/issues/26)) ([cbb2be6](https://github.com/ronyGralnic/nepa-risk-desk/commit/cbb2be6cf3c32fe26756cf7439180030bcb3cf01))
+* **release:** keep uv.lock in step with releases; plain semver tags ([#27](https://github.com/ronyGralnic/nepa-risk-desk/issues/27)) ([ff9e027](https://github.com/ronyGralnic/nepa-risk-desk/commit/ff9e027a8fbd0eaa35741eba9ff55dde1046fe44))
+
+
+### Documentation
+
+* **postmortem:** DuckDB connection shared across threads ([#12](https://github.com/ronyGralnic/nepa-risk-desk/issues/12)) ([b69d5df](https://github.com/ronyGralnic/nepa-risk-desk/commit/b69d5df7e3b6efb3bb5e0a679f7a0f363105f357)), closes [#13](https://github.com/ronyGralnic/nepa-risk-desk/issues/13)
+* README, release automation and AI-usage review ([#23](https://github.com/ronyGralnic/nepa-risk-desk/issues/23)) ([745960c](https://github.com/ronyGralnic/nepa-risk-desk/commit/745960ccf774e634ac527d0b99aaee404af6f0d5))
+
 ## [0.1.1](https://github.com/ronyGralnic/nepa-risk-desk/compare/nepa-risk-desk-v0.1.0...nepa-risk-desk-v0.1.1) (2026-12-21)
 
 

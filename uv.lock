@@ -3563,7 +3563,7 @@ wheels = [
 
 [[package]]
 name = "riskdesk"
-version = "0.1.0"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
