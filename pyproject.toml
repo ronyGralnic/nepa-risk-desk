@@ -1,6 +1,6 @@
 [project]
 name = "riskdesk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Federal permitting (NEPA) risk desk: cited answers, timeline statistics and an approval-gated risk-memo agent."
 readme = "README.md"
 license = "MIT"
