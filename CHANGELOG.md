@@ -3,6 +3,13 @@
 All notable changes are documented here. From the first release on, release-please writes
 this file from Conventional Commits.
 
+## [0.1.3](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.2...v0.1.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **llm:** reserve output budget for adaptive thinking; report thinking-only replies ([#30](https://github.com/ronyGralnic/nepa-risk-desk/issues/30)) ([99457a7](https://github.com/ronyGralnic/nepa-risk-desk/commit/99457a71ab0378627680673a3e137da8a3d281f9))
+
 ## [0.1.2](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.1...v0.1.2) (2026-12-21)
 
 
