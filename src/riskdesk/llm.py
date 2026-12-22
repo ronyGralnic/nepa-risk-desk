@@ -84,12 +84,35 @@ def _system_blocks(system: str) -> list[dict[str, Any]]:
 
 
 class AnthropicLLM:
-    def __init__(self, api_key: str, client: Any = None) -> None:
+    """Claude adapter.
+
+    Claude 5.x models think by default (adaptive thinking), and thinking tokens count
+    toward max_tokens. Callers pass max_tokens as the budget for the *answer*; this adapter
+    adds `thinking_headroom` on top and asks for low effort, so a short limit can never be
+    spent entirely on thinking (stop_reason "max_tokens" with no text block).
+    """
+
+    def __init__(
+        self,
+        api_key: str,
+        client: Any = None,
+        *,
+        effort: str = "low",
+        thinking_headroom: int = 3000,
+    ) -> None:
         if client is None:
             import anthropic
 
             client = anthropic.Anthropic(api_key=api_key, max_retries=3, timeout=60.0)
         self.client = client
+        self.effort = effort
+        self.thinking_headroom = thinking_headroom
+
+    def _output_config(self, output_schema: dict[str, Any] | None) -> dict[str, Any]:
+        config: dict[str, Any] = {"effort": self.effort}
+        if output_schema is not None:
+            config["format"] = {"type": "json_schema", "schema": output_schema}
+        return config
 
     @staticmethod
     def _to_response(msg: Any, model: str) -> LLMResponse:
@@ -115,19 +138,22 @@ class AnthropicLLM:
     ) -> LLMResponse:
         kwargs: dict[str, Any] = {
             "model": model,
-            "max_tokens": max_tokens,
+            "max_tokens": max_tokens + self.thinking_headroom,
             "system": _system_blocks(system),
             "messages": messages,
+            "output_config": self._output_config(output_schema),
         }
-        if output_schema is not None:
-            kwargs["output_config"] = {"format": {"type": "json_schema", "schema": output_schema}}
         return self._to_response(self.client.messages.create(**kwargs), model)
 
     def stream(
         self, *, model: str, system: str, messages: list[dict[str, Any]], max_tokens: int = 1024
     ) -> Iterator[StreamEvent]:
         with self.client.messages.stream(
-            model=model, max_tokens=max_tokens, system=_system_blocks(system), messages=messages
+            model=model,
+            max_tokens=max_tokens + self.thinking_headroom,
+            system=_system_blocks(system),
+            messages=messages,
+            output_config=self._output_config(None),
         ) as stream:
             for event in stream:
                 if event.type != "content_block_delta":

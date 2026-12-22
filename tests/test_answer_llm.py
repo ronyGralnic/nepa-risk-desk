@@ -142,15 +142,39 @@ def test_anthropic_request_shape_caching_and_structured_output() -> None:
     llm = AnthropicLLM(api_key="x", client=SimpleNamespace(messages=fake))
     resp = llm.create(model="claude-haiku-5-5", system="sys", messages=[], output_schema={"a": 1})
     assert fake.kwargs["system"][0]["cache_control"] == {"type": "ephemeral"}
-    assert fake.kwargs["output_config"] == {"format": {"type": "json_schema", "schema": {"a": 1}}}
+    assert fake.kwargs["output_config"] == {
+        "effort": "low",
+        "format": {"type": "json_schema", "schema": {"a": 1}},
+    }
     assert resp.cache_read_tokens == 7 and resp.input_tokens == 10
-    llm.create(model="claude-haiku-5-5", system="sys", messages=[])
-    assert "output_config" not in fake.kwargs
+    llm.create(model="claude-haiku-5-5", system="sys", messages=[], max_tokens=700)
+    assert fake.kwargs["output_config"] == {"effort": "low"}
+    # Thinking counts toward max_tokens on Claude 5.x: the caller's 700 is the answer budget.
+    assert fake.kwargs["max_tokens"] == 700 + llm.thinking_headroom
+
+
+def test_thinking_only_response_is_reported_not_returned_empty() -> None:
+    from riskdesk.answer import parse_response
+    from riskdesk.llm import LLMResponse
+
+    resp = LLMResponse(
+        blocks=[{"type": "thinking", "thinking": "", "signature": "sig"}],
+        model="claude-haiku-5-5",
+        output_tokens=700,
+        stop_reason="max_tokens",
+    )
+    answer = parse_response(resp, {"kb://a"})
+    assert answer.text and "truncated_before_answer" in answer.warnings
+    assert not answer.citations
 
 
 def test_anthropic_stream_maps_text_and_citation_deltas() -> None:
     llm = AnthropicLLM(api_key="x", client=SimpleNamespace(messages=_FakeMessages()))
-    events = list(llm.stream(model="claude-haiku-5-5", system="s", messages=[]))
+    fake = _FakeMessages()
+    llm = AnthropicLLM(api_key="x", client=SimpleNamespace(messages=fake))
+    events = list(llm.stream(model="claude-haiku-5-5", system="s", messages=[], max_tokens=700))
+    assert fake.kwargs["output_config"] == {"effort": "low"}
+    assert fake.kwargs["max_tokens"] == 700 + llm.thinking_headroom
     assert [e.kind for e in events] == ["text", "citation", "done"]
     assert events[1].citation == {"source": "kb://a", "cited_text": "c"}
 

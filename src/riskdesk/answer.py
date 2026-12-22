@@ -82,6 +82,19 @@ def parse_response(resp: LLMResponse, allowed_sources: set[str]) -> Answer:
                 continue
             citations.append(Citation(source=key[0], title=c.get("title"), cited_text=key[1]))
     text = resp.text.strip()
+    if not text and resp.stop_reason == "max_tokens":
+        # Thinking used the whole output budget before any answer text: say so instead of
+        # returning an empty answer that the UI would render as nothing.
+        return Answer(
+            text="The model ran out of output budget before answering. Please try again.",
+            citations=[],
+            insufficient=False,
+            warnings=["truncated_before_answer"],
+            model=resp.model,
+            input_tokens=resp.input_tokens,
+            output_tokens=resp.output_tokens,
+            cost_usd=resp.cost_usd,
+        )
     insufficient = INSUFFICIENT in text
     if not insufficient and not citations:
         warnings.append("uncited_answer")
