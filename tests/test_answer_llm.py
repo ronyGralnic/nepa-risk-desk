@@ -187,3 +187,12 @@ def test_make_llm() -> None:
     with pytest.raises(ValueError):
         make_llm("other")
     assert isinstance(make_llm("fake"), FakeLLM)
+
+
+def test_system_prompt_requires_native_citations() -> None:
+    # Regression: on Claude 5.x the live answers came back with zero citations
+    # ("uncited_answer") until the prompt asked for the citation format explicitly.
+    from riskdesk.answer import SYSTEM
+
+    assert "citation format you were given" in SYSTEM
+    assert "Still cite the search results" in SYSTEM
