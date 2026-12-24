@@ -3,6 +3,13 @@
 All notable changes are documented here. From the first release on, release-please writes
 this file from Conventional Commits.
 
+## [0.1.4](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.3...v0.1.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* **answer:** require native citations and plain text on Claude 5.x ([#33](https://github.com/ronyGralnic/nepa-risk-desk/issues/33)) ([38a9f35](https://github.com/ronyGralnic/nepa-risk-desk/commit/38a9f35441148ca07601b5398367e8b1dbfde9e7))
+
 ## [0.1.3](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.2...v0.1.3) (2026-12-22)
 
 
