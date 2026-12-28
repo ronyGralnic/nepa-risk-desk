@@ -182,6 +182,11 @@ def run_agent(rt: Runtime) -> dict[str, Any]:
                 "plan_covers_required": set(row["required_tools"]) <= tools,
                 "reached_review": snap.get("status") == "awaiting_review",
                 "verification_passed": bool(snap.get("verification", {}).get("passed")),
+                "failed_checks": snap.get("verification", {}).get("failed_checks", []),
+                "ungrounded_numbers": snap.get("verification", {}).get("ungrounded_numbers", []),
+                "unverified_case_citations": snap.get("verification", {}).get(
+                    "unverified_case_citations", []
+                ),
                 "risk_ok": snap.get("risk", {}).get("level") == row["expected_risk"],
                 "cost_usd": round(snap.get("cost_usd", 0.0), 6),
                 "ms": round(t["ms"]),
@@ -236,6 +241,11 @@ def markdown(report: dict[str, Any]) -> str:
             f"{a['verification_pass']:.0%}, risk-level match {a['risk_level_match']:.0%}"
             f", ${a['cost_per_memo_usd']}/memo."
         )
+        for c in a.get("cases", []):
+            if c.get("failed_checks"):
+                detail = c["ungrounded_numbers"] or c["unverified_case_citations"] or ""
+                failed = ", ".join(c["failed_checks"])
+                lines.append(f"- {c['id']} failed {failed} {detail}".rstrip())
     return "\n".join(lines) + "\n"
 
 

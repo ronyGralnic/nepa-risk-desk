@@ -14,4 +14,4 @@
 {"id": "u02", "question": "Who won the 2026 World Cup?", "must_include": [], "must_cite_docs": [], "answerable": false}
 {"id": "u03", "question": "What is the recommended torque for wind turbine bolts?", "must_include": [], "must_cite_docs": [], "answerable": false}
 {"id": "u04", "question": "Give me a chocolate cake recipe.", "must_include": [], "must_cite_docs": [], "answerable": false}
-{"id": "a13", "question": "What is the maximum length of an EIS in pages?", "must_include": ["150"], "must_cite_docs": ["nepa-4336a"], "answerable": true, "note": "known weakness: the lexical evidence gate refuses this (EIS vs environmental impact statement)"}
+{"id": "a13", "question": "What is the maximum length of an EIS in pages?", "must_include": ["150"], "must_cite_docs": ["nepa-4336a"], "answerable": true, "note": "was refused by the lexical gate (EIS vs environmental impact statement) until the gate learned permitting acronyms"}

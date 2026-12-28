@@ -142,3 +142,21 @@ def test_state_survives_a_restart_with_sqlite(runtime: Runtime, tmp_path: Path) 
     fresh = _agent(runtime, checkpointer=sqlite_checkpointer(db))  # "after a restart"
     assert fresh.snapshot("run-7")["status"] == "awaiting_review"
     assert fresh.resume("run-7", {"decision": "approve"})["status"] == "approved"
+
+
+def test_verify_counts_brief_and_computed_score_as_grounded(runtime: Runtime) -> None:
+    # Regression from the first live eval: every memo failed verification because the
+    # project name ("345-kV") and the risk score computed in code (73) were not part of the
+    # evidence, so the number check called them invented.
+    agent = _agent(runtime)
+    state: dict[str, Any] = {
+        "brief": BRIEF.model_copy(update={"name": "Prairie Link 345-kV line"}).model_dump(),
+        "risk": {"score": 73, "level": "high", "basis": "synthetic"},
+        "memo": "Prairie Link 345-kV line: risk is high (score 73). Reviews took 2025 days.",
+        "citations": [{"cited_text": t} for t in ("a", "b", "c")],
+        "results": [],
+    }
+    v = agent.verify(state)["verification"]  # type: ignore[arg-type]
+    assert v["ungrounded_numbers"] == ["2025"]
+    assert v["failed_checks"] == ["ungrounded_numbers"]
+    assert v["passed"] is False

@@ -64,6 +64,35 @@ def make_reranker(kind: str) -> Reranker | None:
     raise ValueError(f"unknown reranker {kind!r}")
 
 
+# Permitting acronyms and what they stand for. The evidence gate counts a question term as
+# present when a passage has the term itself or every word of its expansion: statutes spell
+# out "environmental impact statement" where analysts ask about an "EIS". Without this the
+# gate refused "What is the maximum length of an EIS in pages?" although the answer was in
+# the top hit (golden case a13, found by the live eval).
+ACRONYMS: dict[str, str] = {
+    "eis": "environmental impact statement",
+    "ea": "environmental assessment",
+    "fonsi": "finding no significant impact",
+    "rod": "record decision",
+    "noi": "notice intent",
+    "ce": "categorical exclusion",
+    "catex": "categorical exclusion",
+    "ceq": "council environmental quality",
+    "nepa": "national environmental policy act",
+    "blm": "bureau land management",
+    "doe": "department energy",
+    "ferc": "federal energy regulatory commission",
+}
+_EXPANSIONS = {k: frozenset(sparse.tokenize(v)) for k, v in ACRONYMS.items()}
+
+
+def _term_present(term: str, text_terms: set[str]) -> bool:
+    if term in text_terms:
+        return True
+    expansion = _EXPANSIONS.get(term)
+    return expansion is not None and expansion <= text_terms
+
+
 class Retriever:
     def __init__(
         self, store: QdrantStore, reranker: Reranker | None = None, min_overlap: float = 0.3
@@ -73,11 +102,19 @@ class Retriever:
         self.min_overlap = min_overlap
 
     def evidence_is_weak(self, query: str, hits: Sequence[Hit]) -> bool:
-        """True when even the best of the top 5 hits shares too few of the question's words."""
+        """True when even the best hit shares too few of the question's words.
+
+        It looks at every hit the model will see (k of them), not a shorter prefix: the gate
+        used to check only the top 5 of 6, so the answer could sit in passage 6 and still be
+        refused.
+        """
         q = set(sparse.tokenize(query))
         if not q or not hits:
             return True
-        best = max(len(q & set(sparse.tokenize(h.chunk.text))) / len(q) for h in hits[:5])
+        best = 0.0
+        for h in hits:
+            text_terms = set(sparse.tokenize(h.chunk.text))
+            best = max(best, sum(_term_present(t, text_terms) for t in q) / len(q))
         return best < self.min_overlap
 
     def search(

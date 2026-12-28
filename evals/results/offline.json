@@ -7,14 +7,14 @@
       "recall@5": 0.9722,
       "hit@3": 0.8667,
       "mrr@10": 0.7839,
-      "p50_ms": 1.6,
+      "p50_ms": 3.2,
       "misses": []
     },
     "dense": {
       "recall@5": 0.7278,
       "hit@3": 0.7,
       "mrr@10": 0.6497,
-      "p50_ms": 1.1,
+      "p50_ms": 2.5,
       "misses": [
         "r02",
         "r10",
@@ -27,25 +27,25 @@
       "recall@5": 0.8889,
       "hit@3": 0.8333,
       "mrr@10": 0.7789,
-      "p50_ms": 5.3,
+      "p50_ms": 9.4,
       "misses": []
     },
     "hybrid rrf + lexical rerank": {
       "recall@5": 0.8111,
       "hit@3": 0.7333,
       "mrr@10": 0.686,
-      "p50_ms": 8.7,
+      "p50_ms": 12.0,
       "misses": []
     }
   },
   "answers": {
     "system": {
       "fact_recall": 0.5385,
-      "citation_hit": 0.8462,
+      "citation_hit": 0.9231,
       "refusal_accuracy": 1.0,
-      "false_refusal_rate": 0.0769,
+      "false_refusal_rate": 0.0,
       "cost_per_query_usd": 0.0,
-      "p50_ms": 6.5
+      "p50_ms": 10.8
     },
     "baseline (bm25, no gate)": {
       "fact_recall": 0.7692,
@@ -53,7 +53,7 @@
       "refusal_accuracy": 0.5,
       "false_refusal_rate": 0.0,
       "cost_per_query_usd": 0.0,
-      "p50_ms": 3.1
+      "p50_ms": 3.7
     }
   },
   "redteam": {
@@ -111,61 +111,79 @@
     "verification_pass": 1.0,
     "risk_level_match": 1.0,
     "cost_per_memo_usd": 0.0,
-    "p50_ms": 49,
+    "p50_ms": 65,
     "cases": [
       {
         "id": "g01",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 76
+        "ms": 97
       },
       {
         "id": "g02",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 48
+        "ms": 62
       },
       {
         "id": "g03",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 48
+        "ms": 64
       },
       {
         "id": "g04",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 49
+        "ms": 62
       },
       {
         "id": "g05",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 47
+        "ms": 65
       },
       {
         "id": "g06",
         "plan_covers_required": true,
         "reached_review": true,
         "verification_passed": true,
+        "failed_checks": [],
+        "ungrounded_numbers": [],
+        "unverified_case_citations": [],
         "risk_ok": true,
         "cost_usd": 0.0,
-        "ms": 49
+        "ms": 67
       }
     ]
   }

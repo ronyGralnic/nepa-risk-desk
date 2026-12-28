@@ -13,6 +13,7 @@ LangGraph gives us three things the plain-SDK loop of project 01 did by hand:
 
 from __future__ import annotations
 
+import json
 import operator
 import sqlite3
 from pathlib import Path
@@ -193,6 +194,10 @@ class MemoAgent:
         memo = state["memo"]
         evidence = " ".join(c["cited_text"] for c in state.get("citations", []))
         evidence += " " + " ".join(str(r["result"]) for r in state["results"] if r["ok"])
+        # The brief (e.g. "345-kV") and the risk score computed in code are grounded inputs,
+        # not model inventions; leaving them out made every live memo fail this check.
+        evidence += " " + json.dumps(state.get("brief", {}))
+        evidence += " " + json.dumps(state.get("risk", {}))
         with telemetry.span("agent.verify"):
             checks = [c.model_dump() for c in self.toolbox.verifier.verify(memo)]
         bad_cites = [c["citation"] for c in checks if c["status"] in ("not_found", "invalid")]
@@ -208,13 +213,20 @@ class MemoAgent:
             "states_risk_level": level in memo.lower(),
             "citation_count": citation_count,
         }
-        verification["passed"] = (
-            not bad_cites
-            and not numbers
-            and not violations
-            and verification["states_risk_level"]
-            and citation_count >= 3
-        )
+        failed = [
+            name
+            for name, ok in (
+                ("case_citations", not bad_cites),
+                ("ungrounded_numbers", not numbers),
+                ("output_violations", not violations),
+                ("states_risk_level", verification["states_risk_level"]),
+                ("min_citations", citation_count >= 3),
+            )
+            if not ok
+        ]
+        # Named failures, so the reviewer and the eval report say *which* check failed.
+        verification["failed_checks"] = failed
+        verification["passed"] = not failed
         return {
             "verification": verification,
             "status": "awaiting_review",

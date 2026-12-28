@@ -70,10 +70,17 @@ jobs:
     steps:
       - name: Trigger the Render deploy hook
         run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
-      - name: Wait until the new version is healthy
+      - name: Wait until the new version is the one serving
+        # The old instance keeps answering /healthz until Render switches over, so a plain
+        # 200 proves nothing. Wait for the version string of this release instead.
+        env:
+          TAG: ${{ needs.release-please.outputs.tag }}
         run: |
+          want="${TAG#v}"
           for i in $(seq 1 60); do
-            curl -fsS "${{ vars.RENDER_URL }}/healthz" && exit 0
+            got=$(curl -fsS "${{ vars.RENDER_URL }}/healthz" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version",""))' || true)
+            echo "attempt $i: serving ${got:-nothing}, want $want"
+            [ "$got" = "$want" ] && exit 0
             sleep 10
           done
           exit 1
