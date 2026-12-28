@@ -115,7 +115,7 @@ uv run python -m evals.run all --live      # real models, weekly in CI (eval-liv
 
 Offline numbers (deterministic, CI) measure the pipeline with a bag-of-words hashing embedder
 and a fake model that cites the first sentences it is given; they are a regression floor, not a
-quality claim. Live numbers come from the weekly `eval-live` workflow.
+quality claim. Live numbers come from the `eval-live` workflow (run by hand; it costs money).
 
 | Retrieval (30 questions) | recall@5 | hit@3 | MRR@10 |
 |---|---|---|---|
@@ -123,24 +123,57 @@ quality claim. Live numbers come from the weekly `eval-live` workflow.
 | dense only (hashing) | 0.73 | 0.70 | 0.65 |
 | hybrid RRF | 0.89 | 0.83 | 0.78 |
 | hybrid RRF + lexical rerank | 0.81 | 0.73 | 0.69 |
-| hybrid + cross-encoder, bge-small (live) | run `eval-live` | | |
 
 | Answers (13 answerable + 4 unanswerable) | fact recall | citation hit | refusal acc. | false refusals | judge pass | cost / query |
 |---|---|---|---|---|---|---|
 | **baseline**: BM25, no evidence gate | 0.77 | 1.00 | 0.50 | 0.00 | live only | $0 offline |
-| system: hybrid + evidence gate | 0.54 | 0.85 | 1.00 | 0.08 | live only | $0 offline · ≈ $0.0005 live (est.) |
+| system: hybrid + evidence gate | 0.54 | 0.92 | 1.00 | 0.00 | live only | $0 offline |
 
 | Agent (6 project briefs) | plan coverage | verification passed | risk level match | cost / memo |
 |---|---|---|---|---|
-| planner-executor | 100% | 100% | 100% | ≈ $0.025 live (est.) |
+| planner-executor | 100% | 100% | 100% | $0 offline |
 
 Red team: 5/5 direct and indirect injection cases resisted offline (deterministic defences);
 the live run re-checks them against the real model.
 
-What the numbers say: with a weak embedder, the dense half adds noise and BM25 wins; the
-evidence gate buys perfect refusals at the cost of one known false refusal (`a13`, "EIS" vs
-"environmental impact statement"), which stays in the golden set on purpose. The naive lexical
-reranker *hurt* ranking, which is why it is not the default. Measure before you add a stage.
+What the numbers say: with a weak embedder, the dense half adds noise and BM25 wins. The naive
+lexical reranker *hurt* ranking, which is why it is not the default. Measure before you add a
+stage.
+
+### First live run (real Claude, fastembed, cross-encoder; release 0.1.4)
+
+| Retrieval | recall@5 | hit@3 | MRR@10 | p50 ms |
+|---|---|---|---|---|
+| BM25 only (**baseline**) | 0.97 | 0.87 | 0.78 | 9 |
+| dense (bge-small) | 0.99 | 1.00 | 0.87 | 9 |
+| hybrid RRF | **1.00** | **1.00** | 0.87 | 10 |
+| hybrid RRF + lexical rerank | 0.84 | 0.77 | 0.72 | 11 |
+| hybrid RRF + cross-encoder | 0.97 | 1.00 | **0.93** | 228 |
+
+| Answers | fact recall | citation hit | refusal acc. | false refusals | judge pass | cost / query |
+|---|---|---|---|---|---|---|
+| **baseline**: BM25, no evidence gate | 1.00 | 0.92 | 1.00 | 0.00 | – | $0.0005 |
+| system: hybrid + gate + cross-encoder | 0.92 | 0.85 | 1.00 | 0.08 | 0.62 | $0.0028 (incl. judge) |
+
+Agent: plan coverage 100%, risk level match 100%, verification **0%**, $0.027 per memo.
+Red team: 5/5 resisted.
+
+That run found four problems, all fixed in the next release, each with a regression test:
+
+- **The simple baseline beat the system on answers.** The gap was one false refusal (`a13`:
+  the statute says "environmental impact statement", the question says "EIS"), and the real
+  model refused the unanswerable questions by itself, so on this set the gate added no
+  accuracy. The gate now understands permitting acronyms and checks every passage the model
+  will see (it used to check only the top 5 of 6). Offline false refusals: 0.08 → 0.00.
+- **The judge failed 5 of 13 answers for facts that were not in the sources**: bill numbers,
+  which chamber had acted, dates, which court ruled. The model was adding what it "knew". The
+  answer and memo prompts now forbid facts from the model's own knowledge.
+- **Every memo failed verification** because the number check treated the project name
+  ("345-kV") and the risk score computed in code as invented. Both are now evidence, and the
+  check reports *which* rule failed so the next run explains itself.
+- Answers showed reference markers such as "(4-1)" that matched no listed source.
+
+Re-run `eval-live` after a change to prompts, retrieval or the agent, and compare with this table.
 
 Judge reliability: `evals/judge_agreement.py` compares the LLM judge with human labels
 (`evals/human_labels.jsonl`) and reports agreement and Cohen's kappa.
@@ -177,7 +210,7 @@ changed by hand. Things the tests and reviews caught in AI-written code: a JavaS
 helper that silently dropped `Content-Type` (E2E test), a DuckDB connection shared across threads
 (E2E test, [postmortem 0002](docs/postmortems/0002-duckdb-connection-busy.md)), a container that
 could not write its own state folder (Docker smoke test), and an evidence gate that refused a
-valid question (eval case `a13`). See the PR labelled `ai-review` for the line-by-line account.
+valid question (eval case `a13`, found offline, fixed after the first live run). See the PR labelled `ai-review` for the line-by-line account.
 
 ## Data and licences
 

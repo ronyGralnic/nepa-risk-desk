@@ -196,3 +196,15 @@ def test_system_prompt_requires_native_citations() -> None:
 
     assert "citation format you were given" in SYSTEM
     assert "Still cite the search results" in SYSTEM
+
+
+def test_system_prompts_forbid_outside_facts_and_reference_markers() -> None:
+    # Regression from the first live eval: the judge failed answers that added bill numbers,
+    # chamber actions and dates from the model's own knowledge, and answers in the UI carried
+    # markers like "(4-1)" that matched no listed source.
+    from riskdesk.agent.memo import WRITER_SYSTEM
+    from riskdesk.answer import SYSTEM
+
+    for prompt in (SYSTEM, WRITER_SYSTEM):
+        assert "own knowledge" in prompt
+        assert "reference markers" in prompt

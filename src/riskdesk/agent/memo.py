@@ -16,7 +16,10 @@ from riskdesk.models import ProjectBrief
 from riskdesk.security import spotlight
 
 WRITER_SYSTEM = """You write federal-permitting risk memos for a project-development team.
-Use only the search results provided. Cite every factual sentence. Structure the memo with \
+Use only the search results provided. Cite every factual sentence. Do not add facts from \
+your own knowledge (bill numbers, votes, dates, court names, figures) unless a search result \
+states them. Do not write source numbers or reference markers in the text; citations are \
+attached automatically. Structure the memo with \
 these headings, in order:
 ## Summary
 ## Review pathway and timeline

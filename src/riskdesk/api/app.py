@@ -1,7 +1,7 @@
 """HTTP API + web UI + MCP endpoint, in one FastAPI app.
 
 Routes
-  GET  /healthz                      liveness
+  GET  /healthz                      liveness + running version
   GET  /api/info                     which models/backends are active (shown in the UI)
   POST /api/ask                      cited answer as JSON
   GET  /api/ask/stream?q=...         same, as Server-Sent Events (hits, delta..., answer)
@@ -23,6 +23,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -37,6 +38,11 @@ from riskdesk import telemetry
 from riskdesk.mcp_server import build_mcp
 from riskdesk.models import ProjectBrief, ProjectType, ReviewLevel
 from riskdesk.runtime import Runtime, build_runtime
+
+try:
+    _VERSION = version("riskdesk")
+except PackageNotFoundError:  # running from a source tree that was never installed
+    _VERSION = "unknown"
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 
@@ -124,7 +130,9 @@ def create_app(rt: Runtime | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
-        return {"status": "ok"}
+        # The version lets the deploy job tell the new release from the old one, which
+        # keeps answering during a zero-downtime deploy.
+        return {"status": "ok", "version": _VERSION}
 
     @app.get("/api/info")
     def info() -> dict[str, Any]:

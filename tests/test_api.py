@@ -21,7 +21,9 @@ def client(runtime: Runtime) -> Any:
 
 
 def test_basic_routes_and_security_headers(client: TestClient) -> None:
-    assert client.get("/healthz").json() == {"status": "ok"}
+    health = client.get("/healthz").json()
+    assert health["status"] == "ok"
+    assert health["version"] not in ("", None)  # the deploy job waits for this exact string
     info = client.get("/api/info").json()
     assert info["statistics"] == "synthetic" and info["mcp_http"] is True
     page = client.get("/")

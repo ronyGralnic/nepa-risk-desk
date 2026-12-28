@@ -1,9 +1,8 @@
 name: eval-live
 
-# Real models cost money, so this never runs on pull requests: weekly, or by hand.
+# Real models cost money (about $0.25 a run), so this never runs on pull requests or on a
+# schedule: run it by hand after a change to prompts, retrieval or the agent.
 on:
-  schedule:
-    - cron: "17 4 * * 1"  # Mondays 04:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -28,7 +27,7 @@ jobs:
       - run: uv sync --locked --extra local
       - run: uv run python -m evals.run all --live
       - run: cat evals/results/live.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: live-eval-results
           path: evals/results/

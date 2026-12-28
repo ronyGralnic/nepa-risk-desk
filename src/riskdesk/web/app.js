@@ -85,16 +85,49 @@ let currentRun = null;
 function renderMemo(run) {
   currentRun = run.run_id;
   const v = run.verification || {};
-  const lines = [
+  const status = [
     `Run ${run.run_id} — status: ${run.status}`,
     `Risk: ${run.risk?.level ?? "?"} (score ${run.risk?.score ?? "?"}) · cost $${(run.cost_usd || 0).toFixed(4)}`,
     `Checks: ${v.passed ? "passed" : "need attention"} · citations ${v.citation_count ?? 0}` +
+      (v.failed_checks?.length ? ` · failed: ${v.failed_checks.join(", ")}` : "") +
       (v.ungrounded_numbers?.length ? ` · ungrounded numbers ${v.ungrounded_numbers.join(", ")}` : ""),
-    "",
-    run.memo || "",
   ];
-  $("#memo").textContent = lines.join("\n");
+  const head = document.createElement("p");
+  head.className = "memo-status";
+  head.textContent = status.join("\n");
+  $("#memo").replaceChildren(head, ...memoNodes(run.memo || ""));
   $("#review-form").hidden = run.status !== "awaiting_review";
+}
+
+// The writer structures the memo with "## " headings. Turn those into real headings and
+// drop Markdown emphasis, still building nodes with textContent only: no markup from the
+// model ever reaches innerHTML.
+function memoNodes(memo) {
+  const nodes = [];
+  let para = [];
+  const clean = (s) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*[-*]\s+/, "• ");
+  const flush = () => {
+    if (!para.length) return;
+    const p = document.createElement("p");
+    p.textContent = para.map(clean).join("\n");
+    nodes.push(p);
+    para = [];
+  };
+  for (const line of memo.split("\n")) {
+    const heading = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (heading) {
+      flush();
+      const h = document.createElement("h3");
+      h.textContent = clean(heading[1]);
+      nodes.push(h);
+    } else if (!line.trim()) {
+      flush();
+    } else {
+      para.push(line);
+    }
+  }
+  flush();
+  return nodes;
 }
 
 async function draftMemo(brief) {

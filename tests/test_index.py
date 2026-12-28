@@ -109,6 +109,17 @@ def test_retriever_reranks_and_gates(corpus_copy: Path) -> None:
     assert r.search("recipe for chocolate cake", gate=False)  # gate off -> weak hits returned
 
 
+def test_gate_understands_permitting_acronyms(corpus_copy: Path) -> None:
+    # Regression (golden a13): the statute says "environmental impact statement", the analyst
+    # types "EIS", and the gate used to refuse the question although the answer was top-ranked.
+    store = _store()
+    ingest(store, corpus_copy)
+    r = Retriever(store, LexicalReranker())
+    hits = r.search("What is the maximum length of an EIS in pages?")
+    assert any(h.chunk.chunk_id.startswith("nepa-4336a#page-limits") for h in hits)
+    assert r.search("EIS recipe for chocolate cake frosting") == []
+
+
 def test_get_document_chunks(corpus_copy: Path) -> None:
     store = _store()
     ingest(store, corpus_copy)
