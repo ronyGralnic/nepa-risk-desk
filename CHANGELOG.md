@@ -3,6 +3,13 @@
 All notable changes are documented here. From the first release on, release-please writes
 this file from Conventional Commits.
 
+## [0.1.5](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.4...v0.1.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* **eval:** act on the first live eval run ([#35](https://github.com/ronyGralnic/nepa-risk-desk/issues/35)) ([16592b1](https://github.com/ronyGralnic/nepa-risk-desk/commit/16592b1b5f38ab2791ea3efce35933fdd35514f6))
+
 ## [0.1.4](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.3...v0.1.4) (2026-12-24)
 
 
