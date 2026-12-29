@@ -158,7 +158,7 @@ stage.
 Agent: plan coverage 100%, risk level match 100%, verification **0%**, $0.027 per memo.
 Red team: 5/5 resisted.
 
-That run found four problems, all fixed in the next release, each with a regression test:
+That run found four problems, all fixed in release 0.1.5, each with a regression test:
 
 - **The simple baseline beat the system on answers.** The gap was one false refusal (`a13`:
   the statute says "environmental impact statement", the question says "EIS"), and the real
@@ -172,6 +172,37 @@ That run found four problems, all fixed in the next release, each with a regress
   ("345-kV") and the risk score computed in code as invented. Both are now evidence, and the
   check reports *which* rule failed so the next run explains itself.
 - Answers showed reference markers such as "(4-1)" that matched no listed source.
+
+### Four live runs: what each change did
+
+Same golden sets, same models, real Claude each time. Retrieval numbers did not move (no
+retrieval change), so only answers and the agent are shown.
+
+| Run | Change before the run | fact recall | citation hit | false refusals | judge pass | memo verification |
+|---|---|---|---|---|---|---|
+| 1 · 0.1.4 | first live run | 0.92 | 0.85 | 8% | 62% | 0% |
+| 2 · 0.1.5 | the four fixes above | **1.00** | **1.00** | **0%** | 62% | 83% |
+| 3 | the judge sees source titles | 1.00 | 1.00 | 0% | 69% | 67% |
+| 4 · 0.1.6 | percent-aware number check; keep scope limits | 1.00 | 1.00 | 0% | **85%** | **100%** |
+
+What was learned between runs 2 and 4:
+
+- **The judge was wrong, not only the model.** It saw the cited sentences without their source
+  titles (`[binding; 42 U.S.C. 4336a]`), so it failed answers for saying a source is binding or
+  secondary, which the answer prompt requires. With the titles, those three answers passed.
+- **The number check was wrong, not the model.** Every memo that failed it, in every run,
+  failed on a litigation rate written as a percentage (tool: `0.463`, memo: `46.3%`). The check
+  now compares values and accepts a fraction written as a percent; `47.1%` is still caught.
+- **One real model error worth a rule:** an answer dropped "covered energy and mining" from the
+  150-day limitations rule, which makes the rule wrong. The prompt now says to keep every
+  condition and scope limit a source attaches to a rule.
+- **What is still left, on purpose:** the model sometimes adds a date it "knows" (a09) despite
+  the rule. A prompt lowers this; it does not remove it. Sentence-level citations and the
+  human review step are the control for what remains.
+- **Noise:** 13 answerable questions means one question moves a rate by 7.7 points, and the
+  baseline's citation hit moved 0.92 → 1.00 between runs with no change to it. Trust the large
+  moves (0% → 100% verification, 8% → 0% false refusals), not one-question differences. A
+  larger golden set is the next step for tighter numbers.
 
 Re-run `eval-live` after a change to prompts, retrieval or the agent, and compare with this table.
 
