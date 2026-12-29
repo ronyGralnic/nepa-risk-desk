@@ -72,6 +72,16 @@ def test_risk_level_and_number_grounding() -> None:
     assert ungrounded_numbers("It takes 4.72 years and 99 pages, step 3.", "median 4.72") == ["99"]
 
 
+def test_rates_written_as_percent_are_grounded() -> None:
+    # Regression from the live eval: g01, g03 and g05 failed on 44.3, 46.3 and 39.6, which are
+    # the tool's litigation rates (0.443, 0.463, 0.396) written as percentages.
+    evidence = '{"litigation_rate": 0.463, "median_years": 5.36}'
+    assert (
+        ungrounded_numbers("About 46.3% (roughly 46%) of reviews were litigated.", evidence) == []
+    )
+    assert ungrounded_numbers("About 47.1% were litigated.", evidence) == ["47.1"]
+
+
 def test_full_run_pauses_for_review_then_revises_and_approves(runtime: Runtime) -> None:
     agent = _agent(runtime)
     snap = agent.start("run-1", BRIEF)
