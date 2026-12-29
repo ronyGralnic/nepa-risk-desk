@@ -92,11 +92,30 @@ def writer_messages(
 _NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?![\w.])")
 
 
+def _grounded_values(evidence: str) -> set[float]:
+    """Every number in the evidence, plus each fraction written as a percentage.
+
+    Tools return rates as fractions ("litigation_rate": 0.443) and the writer reports them as
+    "44.3%". Comparing values instead of strings also makes "4.70" match "4.7". The live eval
+    found this: every memo that failed the number check did so on a rate shown as a percent.
+    """
+    values: set[float] = set()
+    for raw in _NUMBER.findall(evidence):
+        x = float(raw)
+        values.add(round(x, 4))
+        if 0 < x < 1:
+            pct = x * 100
+            values.update({round(pct, 4), round(pct, 1), float(round(pct))})
+    return values
+
+
 def ungrounded_numbers(memo: str, evidence: str) -> list[str]:
     """Numbers in the memo that appear nowhere in the evidence (passages + tool outputs).
 
     Cheap hallucination check for figures. Small integers (<=10) are skipped because list
     numbering and phrases like 'two years' create noise.
     """
-    found = set(_NUMBER.findall(evidence))
-    return sorted({n for n in _NUMBER.findall(memo) if float(n) > 10 and n not in found})
+    grounded = _grounded_values(evidence)
+    return sorted(
+        {n for n in _NUMBER.findall(memo) if float(n) > 10 and round(float(n), 4) not in grounded}
+    )
