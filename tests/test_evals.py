@@ -1,7 +1,7 @@
 import pytest
 
 from evals.common import cohen_kappa, hit_at_k, mean, percentile, recall_at_k, reciprocal_rank
-from evals.judge import judge
+from evals.judge import RUBRIC, judge, judge_prompt
 from evals.run import gate, markdown
 from riskdesk.llm import FakeLLM
 from riskdesk.models import Answer, Citation
@@ -61,3 +61,23 @@ def test_judge_uses_structured_output() -> None:
     )
     out = judge(llm, "judge-model", "q?", ans)
     assert out["verdict"] == "pass" and llm.calls[0]["output_schema"]["required"]
+
+
+def test_judge_sees_source_titles() -> None:
+    # Regression from the second live run: the judge saw bare sentences without the title
+    # "[binding; 42 U.S.C. 4336a]", so it failed answers for saying a source is binding.
+    ans = Answer(
+        text="The limit is 150 pages under a binding statute.",
+        citations=[
+            Citation(
+                source="kb://nepa-4336a#page-limits-0",
+                title="NEPA section 107 - Page limits [binding; 42 U.S.C. 4336a]",
+                cited_text="An environmental impact statement may not exceed 150 pages.",
+            )
+        ],
+        insufficient=False,
+        model="fake",
+    )
+    prompt = judge_prompt("How long can an EIS be?", ans)
+    assert "[binding; 42 U.S.C. 4336a]" in prompt and "150 pages" in prompt
+    assert "title supports" in RUBRIC and "dates, causes and figures" in RUBRIC

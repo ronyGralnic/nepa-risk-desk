@@ -3,6 +3,19 @@
 All notable changes are documented here. From the first release on, release-please writes
 this file from Conventional Commits.
 
+## [0.1.6](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.5...v0.1.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* **agent:** count rates written as percentages as grounded; keep scope limits in answers ([dcabb3e](https://github.com/ronyGralnic/nepa-risk-desk/commit/dcabb3ec19e6f24a3706ef256177ced95455d154))
+* **eval:** show the judge the same source titles the model saw ([dcabb3e](https://github.com/ronyGralnic/nepa-risk-desk/commit/dcabb3ec19e6f24a3706ef256177ced95455d154))
+
+
+### Documentation
+
+* four live eval runs and what each change did ([dcabb3e](https://github.com/ronyGralnic/nepa-risk-desk/commit/dcabb3ec19e6f24a3706ef256177ced95455d154))
+
 ## [0.1.5](https://github.com/ronyGralnic/nepa-risk-desk/compare/v0.1.4...v0.1.5) (2026-12-28)
 
 
