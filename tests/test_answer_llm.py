@@ -208,3 +208,6 @@ def test_system_prompts_forbid_outside_facts_and_reference_markers() -> None:
     for prompt in (SYSTEM, WRITER_SYSTEM):
         assert "own knowledge" in prompt
         assert "reference markers" in prompt
+    # Third live run: the judge failed an answer that dropped "covered energy and mining" from
+    # a limitations rule, and one that shortened the bill's name.
+    assert "scope limit" in SYSTEM and "exactly as the source does" in SYSTEM
