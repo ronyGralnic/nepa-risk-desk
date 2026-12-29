@@ -7,11 +7,23 @@ updates:
     groups:
       python-minor:
         update-types: [minor, patch]
+
+  # One weekly PR for all workflow actions instead of one PR per action.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The image must run a Python version that CI tests (3.12 and 3.13). A new Python goes
+      # in by hand, together with the CI test matrix, never as an untested base-image bump.
+      # Patch updates and security rebuilds of the same Python version still arrive.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
