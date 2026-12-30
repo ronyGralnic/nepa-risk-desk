@@ -173,7 +173,7 @@ That run found four problems, all fixed in release 0.1.5, each with a regression
   check reports *which* rule failed so the next run explains itself.
 - Answers showed reference markers such as "(4-1)" that matched no listed source.
 
-### Four live runs: what each change did
+### Five live runs: what each change did
 
 Same golden sets, same models, real Claude each time. Retrieval numbers did not move (no
 retrieval change), so only answers and the agent are shown.
@@ -184,6 +184,7 @@ retrieval change), so only answers and the agent are shown.
 | 2 · 0.1.5 | the four fixes above | **1.00** | **1.00** | **0%** | 62% | 83% |
 | 3 | the judge sees source titles | 1.00 | 1.00 | 0% | 69% | 67% |
 | 4 · 0.1.6 | percent-aware number check; keep scope limits | 1.00 | 1.00 | 0% | **85%** | **100%** |
+| 5 · 0.1.7 | dependency updates: 14 Python libraries, build tool, workflow actions | 1.00 | 1.00 | 0% | 77% | 100% |
 
 What was learned between runs 2 and 4:
 
@@ -200,7 +201,9 @@ What was learned between runs 2 and 4:
   the rule. A prompt lowers this; it does not remove it. Sentence-level citations and the
   human review step are the control for what remains.
 - **Noise:** 13 answerable questions means one question moves a rate by 7.7 points, and the
-  baseline's citation hit moved 0.92 → 1.00 between runs with no change to it. Trust the large
+  baseline's citation hit moved 0.92 → 1.00 between runs with no change to it. Run 5 is the
+  check after the dependency updates: every rate is unchanged except the judge, which moved by
+  one question (11 → 10 of 13), inside that noise. Trust the large
   moves (0% → 100% verification, 8% → 0% false refusals), not one-question differences. A
   larger golden set is the next step for tighter numbers.
 
